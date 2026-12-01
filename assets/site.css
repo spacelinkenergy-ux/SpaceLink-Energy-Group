@@ -127,3 +127,20 @@ footer{background:#0f1216;color:#c9ced6;padding:60px 0 24px;font-size:.92rem}foo
 .page-in{animation:fade .5s}@keyframes fade{from{opacity:0}}@view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.fx .leaf,.fx .mote{display:none}.js .rv{opacity:1;transform:none}}
 .hero h1{font-size:clamp(2rem,3.5vw,3.2rem)}.hero-copy{max-width:580px}
+/* logo */
+.logo img{height:82px;width:auto;max-width:none}.nav .wrap{min-height:96px}
+footer .logo img{height:auto;width:100%;max-width:280px}
+@media(max-width:560px){.logo img{height:68px}.nav .wrap{min-height:84px}}
+@media(max-width:340px){.logo img{height:60px}}
+/* hero headline and description */
+.hero-copy{max-width:600px}
+.hero h1.hl{font-size:clamp(2rem,3.4vw,3.1rem);line-height:1.12;margin-bottom:22px;text-wrap:balance}
+.hero h1.hl span{margin-bottom:6px}
+.hero h1.hl span:first-child{font-size:1.08em}
+.hero h1.hl span:nth-child(2){font-size:.86em}
+.hero h1.hl span:nth-child(3){font-size:.86em}
+.hero .intro{max-width:540px;margin-bottom:24px;padding-left:16px;border-left:4px solid var(--y);color:#353a44;font-size:1.02rem;animation:rise .9s .5s both}
+.hero .intro p{margin:0 0 10px}.hero .intro p:last-child{margin:0}
+@media(min-width:901px){.hero::after{background:linear-gradient(90deg,rgba(255,255,255,.96),rgba(255,255,255,.88) 36%,rgba(255,255,255,0) 62%)}}
+@media(max-width:900px){.hero .intro{font-size:.98rem}}
+@media(min-width:901px){.branch.a{width:170px;bottom:-96px;left:-60px}}
