@@ -97,7 +97,7 @@ if(ck){
    add('Small-scale Technology Certificates (STCs)',home?'p':'v',home?'STCs may reduce the upfront price of an eligible system installed by accredited people using approved products.':'Eligible systems up to 1 MW may create STCs. Mid-scale systems (100 kW to 1 MW) have extra requirements.',STC);
    if(!home)add('VEU commercial and industrial solar discount',vic?'v':'n',vic?'Depends on system size (30–200 kW under the standard activity), products and an accredited provider.':'The postcode entered is not a Victorian postcode.',CI)}
   if(isBat(s))add('Cheaper Home Batteries Program (federal)','v','Covers households and businesses. The battery, solar system, inverter and installer must all meet the program rules.',BAT);
-  if(s==='Air Conditioning'||s==='Heating & Cooling'){
+  if(s==='Air Conditioning'||s==='Heat Pump'){
    if(!vic)add('Victorian Energy Upgrades (VEU)','n','The postcode entered is not a Victorian postcode.',VEU);
    else if(!home)add('Victorian Energy Upgrades (VEU)','v','Business eligibility depends on the activity and the equipment replaced.',VEUA);
    else if(tenant)add('Victorian Energy Upgrades (VEU)','m','Renters can access discounts, but heating and cooling upgrades need your landlord’s approval.',VEU);
