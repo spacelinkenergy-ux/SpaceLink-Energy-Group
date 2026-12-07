@@ -63,7 +63,7 @@ function deliver(form,title,pairs,out,after){
   if(!res.ok)throw 0;out.innerHTML='<h3>Thank you, your enquiry has been sent</h3><p>Our team will be in touch.</p>';after()}).catch(function(){fallback('We could not send your enquiry online. You can send it on WhatsApp instead.')})}
 
 var quote=$('#quoteForm'),qs;
-if(quote){qs=steps(quote,function(next){deliver(quote,'Free quote request',[['Name',val(quote,'name')],['Email',val(quote,'email')],['Phone',val(quote,'phone')],['Property type',val(quote,'ptype')],['Suburb',val(quote,'suburb')],['Postcode',val(quote,'postcode')],['Ownership',val(quote,'ownership')],['Interested in',val(quote,'interest')],['Electricity bill',val(quote,'bill')],['Preferred contact time',val(quote,'time')],['Comments',val(quote,'comments')],['Privacy consent','Yes']],$('.out',quote),next)})}
+if(quote){qs=steps(quote,function(next){deliver(quote,'Free quote request',[['Name',val(quote,'name')],['Email',val(quote,'email')],['Phone',val(quote,'phone')],['Building type',val(quote,'ptype')],['Suburb',val(quote,'suburb')],['Postcode',val(quote,'postcode')],['Ownership',val(quote,'ownership')],['Interested in',val(quote,'interest')],['Electricity bill',val(quote,'bill')],['Preferred contact time',val(quote,'time')],['Comments',val(quote,'comments')],['Privacy consent','Yes']],$('.out',quote),next)})}
 var contact=$('#contactForm');
 if(contact)contact.addEventListener('submit',function(e){e.preventDefault();if(!validate(contact))return;
  deliver(contact,'Website enquiry',[['Name',val(contact,'name')],['Phone',val(contact,'phone')],['Email',val(contact,'email')],['Message',val(contact,'message')]],$('.out',contact),function(){})});
@@ -92,12 +92,12 @@ if(ck){
    else{var a=[val(ck,'income'),val(ck,'value'),val(ck,'prior')],n=t==='Rental Property'?'Solar Victoria rental provider rebate':'Solar Victoria household PV rebate',u=t==='Rental Property'?RENT:PV;
     if(a.indexOf('No')>-1)add(n,'n','At least one answer does not meet the published conditions. Some exemptions exist, so check the official page.',u);
     else if(a.indexOf('Not sure')>-1)add(n,'m','Confirm the items you were unsure about.',u);
-    else if(b==='Apartment'||b==='Other')add(n,'v','Apartments and other building types need a specific check. A separate apartments program may apply.',u);
+    else if(b==='Apartment / Unit'||b==='Other')add(n,'v','Apartments and other building types need a specific check. A separate apartments program may apply.',u);
     else add(n,'p','Your answers match the main published conditions. Other rules and rebate availability still apply. Apply before installing.',u)}
    add('Small-scale Technology Certificates (STCs)',home?'p':'v',home?'STCs may reduce the upfront price of an eligible system installed by accredited people using approved products.':'Eligible systems up to 1 MW may create STCs. Mid-scale systems (100 kW to 1 MW) have extra requirements.',STC);
    if(!home)add('VEU commercial and industrial solar discount',vic?'v':'n',vic?'Depends on system size (30–200 kW under the standard activity), products and an accredited provider.':'The postcode entered is not a Victorian postcode.',CI)}
   if(isBat(s))add('Cheaper Home Batteries Program (federal)','v','Covers households and businesses. The battery, solar system, inverter and installer must all meet the program rules.',BAT);
-  if(s==='Air Conditioning'||s==='Heat Pump'){
+  if(s==='Air Conditioning'||s==='Heat Pump'||s==='Heating & Cooling'){
    if(!vic)add('Victorian Energy Upgrades (VEU)','n','The postcode entered is not a Victorian postcode.',VEU);
    else if(!home)add('Victorian Energy Upgrades (VEU)','v','Business eligibility depends on the activity and the equipment replaced.',VEUA);
    else if(tenant)add('Victorian Energy Upgrades (VEU)','m','Renters can access discounts, but heating and cooling upgrades need your landlord’s approval.',VEU);
