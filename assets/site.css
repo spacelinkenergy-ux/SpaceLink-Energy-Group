@@ -205,3 +205,6 @@ footer.ft{padding:0 0 24px}
 footer.ft .bar{justify-content:center;text-align:center;margin-top:22px}
 @media(max-width:1000px){.brandgrid,.prodgrid{grid-template-columns:1fr 1fr}.rebgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.brandgrid,.prodgrid,.rebgrid{grid-template-columns:1fr}.ft-cta{padding:48px 0}.ft-consumer ul{flex-direction:column;gap:6px;align-items:center}}
+/* service card badges */
+.svx-media{position:relative}.svx-badge{position:absolute;left:14px;top:14px;z-index:2;background:var(--ink);color:var(--y);font-size:.72rem;font-weight:800;padding:5px 12px;border-radius:999px;letter-spacing:.02em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.svx-badge.new{background:#e8702a;color:#fff}
