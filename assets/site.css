@@ -236,3 +236,5 @@ footer.ft .bar{justify-content:center;text-align:center;margin-top:22px}
 @media(max-width:1000px){.bp-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.bp-grid{grid-template-columns:repeat(2,1fr);gap:12px}.bp{padding:16px 8px 12px;border-radius:14px}.bp-logo{height:54px}.bp-logo img{max-height:44px}.bp-name{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.bp,.bp:before{transition:none}}
+.bp-logo img[src$="haier.png"]{border-radius:8px;max-height:56px}
+.bp-logo img[src$="haier.png"]{max-height:64px;max-width:64px}@media(max-width:640px){.bp-logo img[src$="haier.png"]{max-height:52px}}
