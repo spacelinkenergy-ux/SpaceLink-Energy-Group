@@ -288,3 +288,40 @@ footer.ft .bar{justify-content:center;text-align:center;margin-top:22px}
  .energy-tag.heatpump{right:1%;top:39%}
 }
 @media(prefers-reduced-motion:reduce){.hero-bg{transition:none;transform:none}}
+
+
+/* Final reference-matched SpaceLink homepage hero */
+.hero{background:#d9efff}
+.hero-bg{
+  inset:0;
+  background-image:url("img/hero-reference.webp");
+  background-position:right center;
+  background-size:68% 100%;
+  background-repeat:no-repeat;
+  filter:saturate(1.12) contrast(1.04);
+  transform:none;
+}
+.hero::after{
+  background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.98) 24%,rgba(255,255,255,.84) 34%,rgba(255,255,255,.22) 47%,rgba(255,255,255,0) 58%);
+}
+.hero-copy{max-width:550px}
+.hero h1 span{color:#101d55}
+.hero h1 span:nth-child(3){color:#c99700}
+.energy-network{z-index:4}
+.energy-tag{font-size:clamp(.76rem,.95vw,1rem);padding:9px 13px}
+.energy-tag.solar{left:62%;top:15%}
+.energy-tag.battery{left:79%;top:48%}
+.energy-tag.aircon{left:37%;top:63%}
+.energy-tag.ev{left:59%;top:68%}
+.energy-tag.heatpump{right:1.5%;top:44%}
+@media(max-width:900px){
+ .hero{padding-bottom:66vw}
+ .hero-bg{inset:auto 0 0;height:66vw;background-size:100% 100%;background-position:center center}
+ .hero::after{background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,.98) 34%,rgba(255,255,255,.06) 76%,transparent 100%)}
+ .energy-network{height:66vw}
+}
+@media(max-width:600px){
+ .hero{padding-bottom:72vw}
+ .hero-bg{height:72vw}
+ .energy-network{height:72vw}
+}
