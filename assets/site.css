@@ -358,3 +358,33 @@ footer.ft .bar{justify-content:center;text-align:center;margin-top:22px}
  .energy-tag.aircon{left:8%;top:64%}
  .energy-tag.ev{left:42%;top:70%}
 }
+
+
+/* OPTION 1 — use the complete reference hero artwork as one background image.
+   Its logo, navigation, headline, labels and CTA artwork are already baked in. */
+body:has(.hero.hero-reference-fullbleed) .nav{display:none!important}
+.hero.hero-reference-fullbleed{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height: min(56.25vw, 100vh)!important;
+  min-height:0!important;
+  max-height:100vh!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  background:#dcefff url("img/hero-reference.webp") center center / 100% 100% no-repeat!important;
+}
+.hero.hero-reference-fullbleed::after{display:none!important;content:none!important}
+.hero.hero-reference-fullbleed .hero-bg,
+.hero.hero-reference-fullbleed .fx,
+.hero.hero-reference-fullbleed .energy-network,
+.hero.hero-reference-fullbleed>.wrap{display:none!important}
+@media(max-width:700px){
+  .hero.hero-reference-fullbleed{
+    height:56.25vw!important;
+    min-height:0!important;
+    background-size:cover!important;
+    background-position:center top!important;
+  }
+}
