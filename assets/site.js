@@ -68,6 +68,14 @@ var contact=$('#contactForm');
 if(contact)contact.addEventListener('submit',function(e){e.preventDefault();if(!validate(contact))return;
  deliver(contact,'Website enquiry',[['Name',val(contact,'name')],['Phone',val(contact,'phone')],['Email',val(contact,'email')],['Message',val(contact,'message')]],$('.out',contact),function(){})});
 
+/* separate solar and battery quote forms */
+$$('form[data-qform]').forEach(function(f){
+ f.addEventListener('submit',function(e){e.preventDefault();if(!validate(f))return;
+  var pairs=$$('[data-f][data-label]',f).map(function(w){var n=$('input,select,textarea',w).name;return [w.getAttribute('data-label'),val(f,n)]});
+  pairs.push(['Privacy consent','Yes']);
+  deliver(f,f.getAttribute('data-title'),pairs,$('.out',f),function(){var o=$('.out',f);if(o&&o.scrollIntoView)o.scrollIntoView({block:'nearest',behavior:'smooth'})})})});
+$$('a[data-focus]').forEach(function(a){a.addEventListener('click',function(){var f=document.getElementById(a.getAttribute('data-focus'));if(f)setTimeout(function(){var i=$('input,select,textarea',f);if(i)i.focus({preventScroll:true})},700)})});
+
 /* eligibility checker */
 var ck=$('#checker');
 if(ck){
