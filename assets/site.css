@@ -325,3 +325,36 @@ footer.ft .bar{justify-content:center;text-align:center;margin-top:22px}
  .hero-bg{height:72vw}
  .energy-network{height:72vw}
 }
+
+
+/* Fix: restore the actual solar-home photograph behind the hero */
+.hero-bg{
+  inset:0 !important;
+  background-image:url("/assets/img/hero.webp") !important;
+  background-size:cover !important;
+  background-position:68% center !important;
+  background-repeat:no-repeat !important;
+  filter:saturate(1.2) contrast(1.06) brightness(1.04) !important;
+  transform:none !important;
+}
+.hero::after{
+  background:linear-gradient(90deg,
+    rgba(255,255,255,.98) 0%,
+    rgba(255,255,255,.95) 25%,
+    rgba(255,255,255,.78) 38%,
+    rgba(255,255,255,.18) 53%,
+    rgba(255,255,255,0) 64%) !important;
+}
+.hero-copy{max-width:540px !important}
+.energy-network{z-index:4 !important}
+.energy-tag.solar{left:62%;top:15%}
+.energy-tag.battery{left:80%;top:48%}
+.energy-tag.aircon{left:42%;top:65%}
+.energy-tag.ev{left:62%;top:70%}
+.energy-tag.heatpump{right:1.5%;top:46%}
+@media(max-width:900px){
+ .hero-bg{background-position:68% center !important;background-size:cover !important}
+ .hero::after{background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,.97) 34%,rgba(255,255,255,.08) 76%,transparent 100%) !important}
+ .energy-tag.aircon{left:8%;top:64%}
+ .energy-tag.ev{left:42%;top:70%}
+}
