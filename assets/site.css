@@ -264,3 +264,27 @@ footer.ft .bar{justify-content:center;text-align:center;margin-top:22px}
 @media(max-width:900px){.hero{padding-bottom:66vw;min-height:0}.hero-bg{inset:auto 0 0;height:68vw;background-position:72% center}.hero::after{background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,.97) 35%,rgba(255,255,255,.05) 75%,transparent 100%)}.hero-copy{max-width:720px;padding:32px 0 22px}.hero h1{font-size:clamp(2.5rem,7vw,4rem)}.energy-network{top:auto;height:66vw;bottom:0}.energy-lines{opacity:.75}.energy-tag{font-size:.68rem;padding:6px 8px;border-radius:12px}.energy-tag.solar{left:52%;top:8%}.energy-tag.battery{left:72%;top:42%}.energy-tag.aircon{left:8%;top:64%}.energy-tag.ev{left:42%;top:70%}.energy-tag.heatpump{right:2%;top:40%}}
 @media(max-width:600px){.hero{padding-bottom:72vw}.hero-copy{padding:28px 0 18px}.hero h1{font-size:clamp(2.15rem,10vw,3rem)}.hero .intro p{font-size:.96rem}.hero .row{flex-wrap:wrap}.hero .row .btn{flex:1 1 100%;text-align:center}.energy-network{height:72vw}.energy-lines{opacity:.55}.energy-tag{font-size:.58rem;padding:5px 7px;border-radius:10px;max-width:110px}.energy-tag.solar{left:42%;top:7%}.energy-tag.battery{left:69%;top:37%}.energy-tag.aircon{left:2%;top:60%}.energy-tag.ev{left:36%;top:68%}.energy-tag.heatpump{right:1%;top:43%}}
 @media(prefers-reduced-motion:reduce){.energy-line,.energy-tag{animation:none}}
+
+
+/* SpaceLink hero refinement: richer daylight, stronger energy-system callouts */
+.hero-bg{filter:saturate(1.22) contrast(1.06) brightness(1.025);transform:scale(1.015);transition:filter .6s ease}
+.hero::after{background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(255,255,255,.72) 31%,rgba(255,255,255,.02) 60%)}
+.energy-network{z-index:3}
+.energy-line{stroke-width:5;stroke-dasharray:15 13}
+.energy-arrow{stroke-width:5}
+.energy-tag{font-size:clamp(.82rem,1.05vw,1.08rem);padding:11px 17px;border-width:2px;box-shadow:0 0 12px #00bfff,0 0 30px rgba(0,150,255,.72),inset 0 0 15px rgba(0,191,255,.28)}
+.energy-tag.solar{left:62%;top:14%}
+.energy-tag.battery{left:78%;top:47%}
+.energy-tag.aircon{left:37%;top:63%}
+.energy-tag.ev{left:59%;top:68%}
+.energy-tag.heatpump{right:1.5%;top:44%}
+@media(max-width:900px){
+ .hero-bg{filter:saturate(1.18) contrast(1.04);transform:none}
+ .hero::after{background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,.96) 34%,rgba(255,255,255,.06) 76%,transparent 100%)}
+ .energy-tag.solar{left:48%;top:7%}
+ .energy-tag.battery{left:71%;top:40%}
+ .energy-tag.aircon{left:5%;top:59%}
+ .energy-tag.ev{left:38%;top:68%}
+ .energy-tag.heatpump{right:1%;top:39%}
+}
+@media(prefers-reduced-motion:reduce){.hero-bg{transition:none;transform:none}}
