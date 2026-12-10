@@ -174,7 +174,7 @@ main#main:not(:has(.hero)){padding-top:106px}
 .fine{font-size:.85rem;color:#5b6270;text-align:center;margin:26px auto 0;max-width:720px}
 .prodgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .prod{display:flex;flex-direction:column;overflow:hidden;padding:0;text-decoration:none;color:inherit}
-.prod img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;transition:transform .5s}
+.prod img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;display:block;transition:transform .5s}
 .prod:hover img{transform:scale(1.05)}.prod .pm{overflow:hidden}
 .prod .pb{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}.prod h3{margin:0}.prod p{margin:0;color:#4a5160}
 .prod .more{margin-top:auto;font-weight:700;color:var(--ink)}.prod .more i{font-style:normal;transition:margin .25s}.prod:hover .more i{margin-left:6px}
