@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://spacelinkenergy-ux.github.io/SpaceLink-Energy-Group/sitemap.xml
+Sitemap: https://spacelinkenergy.com.au/sitemap.xml
