@@ -55,8 +55,8 @@ var loaded=Date.now();
 function deliver(form,title,pairs,out,after){
  if(val(form,'website')||Date.now()-loaded<3000){out.innerHTML='';var p=document.createElement('p');p.textContent='We could not process that. Please wait a few seconds and try again, or call us.';out.appendChild(p);after();return}
  var text=title+'\n\n'+pairs.filter(function(p){return p[1]}).map(function(p){return p[0]+': '+p[1]}).join('\n');
- function fallback(note){out.innerHTML='<h3>One more step: send your message</h3><p></p><div class="row"><a class="btn" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn alt" href="tel:+61455511117">Call us instead</a></div>';
-  $('p',out).textContent=note;$('a',out).href=waUrl(text);after()}
+ function fallback(note){out.innerHTML='<h3>Your email app can send this enquiry</h3><p></p><div class="row"><a class="btn">Email your enquiry</a><a class="btn alt" href="tel:+61455511117">Call us instead</a></div>';
+  var a=$('a',out);a.href='mailto:info@spacelinkenergy.com.au?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text);$('p',out).textContent=note;after()}
  if(!CONFIG.endpoint){fallback('Your details have not been sent yet. Tap Email your enquiry and press Send in your email app.');return}
  var data={subject:title};pairs.forEach(function(p){data[p[0]]=p[1]});
  fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(function(res){
