@@ -53,14 +53,13 @@ function steps(form,done){
 /* delivery: never claims success unless a backend confirms it */
 var loaded=Date.now();
 function deliver(form,title,pairs,out,after){
- if(val(form,'website')||Date.now()-loaded<3000){out.innerHTML='';var p=document.createElement('p');p.textContent='We could not process that. Please wait a few seconds and try again, or call us.';out.appendChild(p);after();return}
+ if(val(form,'website')||Date.now()-loaded<3000){out.innerHTML='';var p=document.createElement('p');p.textContent='We could not process that. Please wait a few seconds and try again.';out.appendChild(p);after();return}
  var text=title+'\n\n'+pairs.filter(function(p){return p[1]}).map(function(p){return p[0]+': '+p[1]}).join('\n');
- function fallback(note){out.innerHTML='<h3>Your email app can send this enquiry</h3><p></p><div class="row"><a class="btn">Email your enquiry</a><a class="btn alt" href="tel:+61455511117">Call us instead</a></div>';
-  var a=$('a',out);a.href='mailto:info@spacelinkenergy.com.au?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text);$('p',out).textContent=note;after()}
- if(!CONFIG.endpoint){fallback('Your details have not been sent yet. Tap Email your enquiry and press Send in your email app.');return}
+ function fallback(){out.innerHTML='<p role="alert">We could not send your enquiry just now. Please try submitting it again shortly.</p>';after()}
+ if(!CONFIG.endpoint){fallback();return}
  var data={subject:title};pairs.forEach(function(p){data[p[0]]=p[1]});
  fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(function(res){
-  if(!res.ok)throw 0;out.innerHTML='<h3>Thank you, your enquiry has been sent</h3><p>Your message has been emailed to SpaceLink Energy Group. Our team will be in touch.</p>';after()}).catch(function(){fallback('We could not send your enquiry online. Use the email button below to send it directly to info@spacelinkenergy.com.au.')})}
+  if(!res.ok)throw 0;out.innerHTML='<h3>Thank you, your enquiry has been sent</h3><p>Your message has been emailed to SpaceLink Energy Group. Our team will be in touch.</p>';after()}).catch(function(){fallback()})}
 
 var quote=$('#quoteForm'),qs;
 if(quote){qs=steps(quote,function(next){deliver(quote,'Free quote request',[['Name',val(quote,'name')],['Email',val(quote,'email')],['Phone',val(quote,'phone')],['Building type',val(quote,'ptype')],['Suburb',val(quote,'suburb')],['Postcode',val(quote,'postcode')],['Ownership',val(quote,'ownership')],['Interested in',val(quote,'interest')],['Electricity bill',val(quote,'bill')],['Preferred contact time',val(quote,'time')],['Comments',val(quote,'comments')],['Privacy consent','Yes']],$('.out',quote),next)})}
