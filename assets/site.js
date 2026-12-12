@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var CONFIG={whatsapp:'61455511117',endpoint:''}; /* endpoint: set a form backend URL (POST JSON) to submit directly */
+var CONFIG={whatsapp:'61455511117',endpoint:'https://formsubmit.co/ajax/info@spacelinkenergy.com.au'};
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $$('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});
@@ -57,10 +57,10 @@ function deliver(form,title,pairs,out,after){
  var text=title+'\n\n'+pairs.filter(function(p){return p[1]}).map(function(p){return p[0]+': '+p[1]}).join('\n');
  function fallback(note){out.innerHTML='<h3>One more step: send your message</h3><p></p><div class="row"><a class="btn" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn alt" href="tel:+61455511117">Call us instead</a></div>';
   $('p',out).textContent=note;$('a',out).href=waUrl(text);after()}
- if(!CONFIG.endpoint){fallback('Your details have NOT been sent yet. Tap the button, then press send in WhatsApp.');return}
+ if(!CONFIG.endpoint){fallback('Your details have not been sent yet. Tap Email your enquiry and press Send in your email app.');return}
  var data={subject:title};pairs.forEach(function(p){data[p[0]]=p[1]});
  fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(function(res){
-  if(!res.ok)throw 0;out.innerHTML='<h3>Thank you, your enquiry has been sent</h3><p>Our team will be in touch.</p>';after()}).catch(function(){fallback('We could not send your enquiry online. You can send it on WhatsApp instead.')})}
+  if(!res.ok)throw 0;out.innerHTML='<h3>Thank you, your enquiry has been sent</h3><p>Your message has been emailed to SpaceLink Energy Group. Our team will be in touch.</p>';after()}).catch(function(){fallback('We could not send your enquiry online. Use the email button below to send it directly to info@spacelinkenergy.com.au.')})}
 
 var quote=$('#quoteForm'),qs;
 if(quote){qs=steps(quote,function(next){deliver(quote,'Free quote request',[['Name',val(quote,'name')],['Email',val(quote,'email')],['Phone',val(quote,'phone')],['Building type',val(quote,'ptype')],['Suburb',val(quote,'suburb')],['Postcode',val(quote,'postcode')],['Ownership',val(quote,'ownership')],['Interested in',val(quote,'interest')],['Electricity bill',val(quote,'bill')],['Preferred contact time',val(quote,'time')],['Comments',val(quote,'comments')],['Privacy consent','Yes']],$('.out',quote),next)})}
